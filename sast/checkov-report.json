@@ -1205,9 +1205,9 @@
                 "definition_context_file_path": null
             },
             {
-                "check_id": "CKV2_DOCKER_13",
-                "bc_check_id": "BC_DKR_GENERAL_23",
-                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_id": "CKV2_DOCKER_17",
+                "bc_check_id": "BC_DKR_GENERAL_27",
+                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
                 "check_result": {
                     "result": "PASSED",
                     "entity": {
@@ -1282,15 +1282,78 @@
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
             },
             {
-                "check_id": "CKV2_DOCKER_13",
-                "bc_check_id": "BC_DKR_GENERAL_23",
-                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_id": "CKV2_DOCKER_17",
+                "bc_check_id": "BC_DKR_GENERAL_27",
+                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 11,
+                            "__endline__": 11
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 11,
+                        "__endline__": 11,
+                        "resource_type": "RUN",
+                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        12,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    12,
+                    12
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_17",
+                "bc_check_id": "BC_DKR_GENERAL_27",
+                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
                 "check_result": {
                     "result": "PASSED",
                     "entity": {
@@ -1353,15 +1416,98 @@
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
             },
             {
-                "check_id": "CKV2_DOCKER_13",
-                "bc_check_id": "BC_DKR_GENERAL_23",
-                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                            "__startline__": 3,
+                            "__endline__": 8
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                        "__startline__": 3,
+                        "__endline__": 8,
+                        "resource_type": "RUN",
+                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "RUN apt-get update && \\\n"
+                    ],
+                    [
+                        5,
+                        "    apt-get install -y --no-install-recommends \\\n"
+                    ],
+                    [
+                        6,
+                        "        build-essential iputils-ping \\\n"
+                    ],
+                    [
+                        7,
+                        "        libjpeg-dev zlib1g-dev \\\n"
+                    ],
+                    [
+                        8,
+                        "        libxml2-dev libxslt1-dev && \\\n"
+                    ],
+                    [
+                        9,
+                        "    rm -rf /var/lib/apt/lists/*\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    4,
+                    9
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
                 "check_result": {
                     "result": "PASSED",
                     "entity": {
@@ -1416,7 +1562,330 @@
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                            "__startline__": 14,
+                            "__endline__": 16
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                        "__startline__": 14,
+                        "__endline__": 16,
+                        "resource_type": "RUN",
+                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "RUN groupadd --system app && \\\n"
+                    ],
+                    [
+                        16,
+                        "    useradd --system --gid app --create-home app && \\\n"
+                    ],
+                    [
+                        17,
+                        "    chown -R app:app /app\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "ENV",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "ENV FLASK_ENV=production\n",
+                            "value": "FLASK_ENV=production",
+                            "__startline__": 19,
+                            "__endline__": 19
+                        },
+                        "label_": "resource: ENV",
+                        "id_": "ENV",
+                        "source_": "Dockerfile",
+                        "content": "ENV FLASK_ENV=production\n",
+                        "value": "FLASK_ENV=production",
+                        "__startline__": 19,
+                        "__endline__": 19,
+                        "resource_type": "ENV",
+                        "hash": "1a5eb2eb4e6e95c1b8deb6079a4ec61caa50b2e4b910143f88ef8efbb9954fbe"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        20,
+                        "ENV FLASK_ENV=production\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    20,
+                    20
+                ],
+                "resource": "vulnerable-app/Dockerfile.ENV",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "ENV",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "ENV DEBUG=false\n",
+                            "value": "DEBUG=false",
+                            "__startline__": 20,
+                            "__endline__": 20
+                        },
+                        "label_": "resource: ENV",
+                        "id_": "ENV",
+                        "source_": "Dockerfile",
+                        "content": "ENV DEBUG=false\n",
+                        "value": "DEBUG=false",
+                        "__startline__": 20,
+                        "__endline__": 20,
+                        "resource_type": "ENV",
+                        "hash": "17fd890195cdd13f2a8056efa36010096409cc097e20b7ad0be5b6ff14e2b9a7"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        21,
+                        "ENV DEBUG=false\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    21,
+                    21
+                ],
+                "resource": "vulnerable-app/Dockerfile.ENV",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "ENV",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "ENV PYTHONDONTWRITEBYTECODE=1\n",
+                            "value": "PYTHONDONTWRITEBYTECODE=1",
+                            "__startline__": 21,
+                            "__endline__": 21
+                        },
+                        "label_": "resource: ENV",
+                        "id_": "ENV",
+                        "source_": "Dockerfile",
+                        "content": "ENV PYTHONDONTWRITEBYTECODE=1\n",
+                        "value": "PYTHONDONTWRITEBYTECODE=1",
+                        "__startline__": 21,
+                        "__endline__": 21,
+                        "resource_type": "ENV",
+                        "hash": "9f5b7a8f4cd6bc8b4242e5279734ddf6278ea0b9a995c1e50697414dfa7d3737"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        22,
+                        "ENV PYTHONDONTWRITEBYTECODE=1\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    22,
+                    22
+                ],
+                "resource": "vulnerable-app/Dockerfile.ENV",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_5",
+                "bc_check_id": "BC_DKR_GENERAL_15",
+                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "ENV",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "ENV PYTHONUNBUFFERED=1\n",
+                            "value": "PYTHONUNBUFFERED=1",
+                            "__startline__": 22,
+                            "__endline__": 22
+                        },
+                        "label_": "resource: ENV",
+                        "id_": "ENV",
+                        "source_": "Dockerfile",
+                        "content": "ENV PYTHONUNBUFFERED=1\n",
+                        "value": "PYTHONUNBUFFERED=1",
+                        "__startline__": 22,
+                        "__endline__": 22,
+                        "resource_type": "ENV",
+                        "hash": "afaea52f5bea4e5475809e031d631c1938720744ecdb34bc02cd1a7322946e52"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        23,
+                        "ENV PYTHONUNBUFFERED=1\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    23,
+                    23
+                ],
+                "resource": "vulnerable-app/Dockerfile.ENV",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
@@ -2355,692 +2824,6 @@
                 "vulnerability_details": null,
                 "connected_node": null,
                 "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_17",
-                "bc_check_id": "BC_DKR_GENERAL_27",
-                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                            "__startline__": 3,
-                            "__endline__": 8
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                        "__startline__": 3,
-                        "__endline__": 8,
-                        "resource_type": "RUN",
-                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        4,
-                        "RUN apt-get update && \\\n"
-                    ],
-                    [
-                        5,
-                        "    apt-get install -y --no-install-recommends \\\n"
-                    ],
-                    [
-                        6,
-                        "        build-essential iputils-ping \\\n"
-                    ],
-                    [
-                        7,
-                        "        libjpeg-dev zlib1g-dev \\\n"
-                    ],
-                    [
-                        8,
-                        "        libxml2-dev libxslt1-dev && \\\n"
-                    ],
-                    [
-                        9,
-                        "    rm -rf /var/lib/apt/lists/*\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    4,
-                    9
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_17",
-                "bc_check_id": "BC_DKR_GENERAL_27",
-                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                            "value": "pip install --no-cache-dir -r requirements.txt",
-                            "__startline__": 11,
-                            "__endline__": 11
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                        "value": "pip install --no-cache-dir -r requirements.txt",
-                        "__startline__": 11,
-                        "__endline__": 11,
-                        "resource_type": "RUN",
-                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        12,
-                        "RUN pip install --no-cache-dir -r requirements.txt\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    12,
-                    12
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_17",
-                "bc_check_id": "BC_DKR_GENERAL_27",
-                "check_name": "Ensure that 'chpasswd' is not used to set or remove passwords",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                            "__startline__": 14,
-                            "__endline__": 16
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                        "__startline__": 14,
-                        "__endline__": 16,
-                        "resource_type": "RUN",
-                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        15,
-                        "RUN groupadd --system app && \\\n"
-                    ],
-                    [
-                        16,
-                        "    useradd --system --gid app --create-home app && \\\n"
-                    ],
-                    [
-                        17,
-                        "    chown -R app:app /app\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    15,
-                    17
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                            "__startline__": 3,
-                            "__endline__": 8
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                        "__startline__": 3,
-                        "__endline__": 8,
-                        "resource_type": "RUN",
-                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        4,
-                        "RUN apt-get update && \\\n"
-                    ],
-                    [
-                        5,
-                        "    apt-get install -y --no-install-recommends \\\n"
-                    ],
-                    [
-                        6,
-                        "        build-essential iputils-ping \\\n"
-                    ],
-                    [
-                        7,
-                        "        libjpeg-dev zlib1g-dev \\\n"
-                    ],
-                    [
-                        8,
-                        "        libxml2-dev libxslt1-dev && \\\n"
-                    ],
-                    [
-                        9,
-                        "    rm -rf /var/lib/apt/lists/*\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    4,
-                    9
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                            "value": "pip install --no-cache-dir -r requirements.txt",
-                            "__startline__": 11,
-                            "__endline__": 11
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                        "value": "pip install --no-cache-dir -r requirements.txt",
-                        "__startline__": 11,
-                        "__endline__": 11,
-                        "resource_type": "RUN",
-                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        12,
-                        "RUN pip install --no-cache-dir -r requirements.txt\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    12,
-                    12
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                            "__startline__": 14,
-                            "__endline__": 16
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                        "__startline__": 14,
-                        "__endline__": 16,
-                        "resource_type": "RUN",
-                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        15,
-                        "RUN groupadd --system app && \\\n"
-                    ],
-                    [
-                        16,
-                        "    useradd --system --gid app --create-home app && \\\n"
-                    ],
-                    [
-                        17,
-                        "    chown -R app:app /app\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    15,
-                    17
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "ENV",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "ENV FLASK_ENV=production\n",
-                            "value": "FLASK_ENV=production",
-                            "__startline__": 19,
-                            "__endline__": 19
-                        },
-                        "label_": "resource: ENV",
-                        "id_": "ENV",
-                        "source_": "Dockerfile",
-                        "content": "ENV FLASK_ENV=production\n",
-                        "value": "FLASK_ENV=production",
-                        "__startline__": 19,
-                        "__endline__": 19,
-                        "resource_type": "ENV",
-                        "hash": "1a5eb2eb4e6e95c1b8deb6079a4ec61caa50b2e4b910143f88ef8efbb9954fbe"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        20,
-                        "ENV FLASK_ENV=production\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    20,
-                    20
-                ],
-                "resource": "vulnerable-app/Dockerfile.ENV",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "ENV",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "ENV DEBUG=false\n",
-                            "value": "DEBUG=false",
-                            "__startline__": 20,
-                            "__endline__": 20
-                        },
-                        "label_": "resource: ENV",
-                        "id_": "ENV",
-                        "source_": "Dockerfile",
-                        "content": "ENV DEBUG=false\n",
-                        "value": "DEBUG=false",
-                        "__startline__": 20,
-                        "__endline__": 20,
-                        "resource_type": "ENV",
-                        "hash": "17fd890195cdd13f2a8056efa36010096409cc097e20b7ad0be5b6ff14e2b9a7"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        21,
-                        "ENV DEBUG=false\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    21,
-                    21
-                ],
-                "resource": "vulnerable-app/Dockerfile.ENV",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "ENV",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "ENV PYTHONDONTWRITEBYTECODE=1\n",
-                            "value": "PYTHONDONTWRITEBYTECODE=1",
-                            "__startline__": 21,
-                            "__endline__": 21
-                        },
-                        "label_": "resource: ENV",
-                        "id_": "ENV",
-                        "source_": "Dockerfile",
-                        "content": "ENV PYTHONDONTWRITEBYTECODE=1\n",
-                        "value": "PYTHONDONTWRITEBYTECODE=1",
-                        "__startline__": 21,
-                        "__endline__": 21,
-                        "resource_type": "ENV",
-                        "hash": "9f5b7a8f4cd6bc8b4242e5279734ddf6278ea0b9a995c1e50697414dfa7d3737"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        22,
-                        "ENV PYTHONDONTWRITEBYTECODE=1\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    22,
-                    22
-                ],
-                "resource": "vulnerable-app/Dockerfile.ENV",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_5",
-                "bc_check_id": "BC_DKR_GENERAL_15",
-                "check_name": "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "ENV",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "ENV PYTHONUNBUFFERED=1\n",
-                            "value": "PYTHONUNBUFFERED=1",
-                            "__startline__": 22,
-                            "__endline__": 22
-                        },
-                        "label_": "resource: ENV",
-                        "id_": "ENV",
-                        "source_": "Dockerfile",
-                        "content": "ENV PYTHONUNBUFFERED=1\n",
-                        "value": "PYTHONUNBUFFERED=1",
-                        "__startline__": 22,
-                        "__endline__": 22,
-                        "resource_type": "ENV",
-                        "hash": "afaea52f5bea4e5475809e031d631c1938720744ecdb34bc02cd1a7322946e52"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        23,
-                        "ENV PYTHONUNBUFFERED=1\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    23,
-                    23
-                ],
-                "resource": "vulnerable-app/Dockerfile.ENV",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
@@ -4201,6 +3984,223 @@
                 "definition_context_file_path": null
             },
             {
+                "check_id": "CKV2_DOCKER_4",
+                "bc_check_id": "BC_DKR_GENERAL_14",
+                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                            "__startline__": 3,
+                            "__endline__": 8
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                        "__startline__": 3,
+                        "__endline__": 8,
+                        "resource_type": "RUN",
+                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "RUN apt-get update && \\\n"
+                    ],
+                    [
+                        5,
+                        "    apt-get install -y --no-install-recommends \\\n"
+                    ],
+                    [
+                        6,
+                        "        build-essential iputils-ping \\\n"
+                    ],
+                    [
+                        7,
+                        "        libjpeg-dev zlib1g-dev \\\n"
+                    ],
+                    [
+                        8,
+                        "        libxml2-dev libxslt1-dev && \\\n"
+                    ],
+                    [
+                        9,
+                        "    rm -rf /var/lib/apt/lists/*\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    4,
+                    9
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_4",
+                "bc_check_id": "BC_DKR_GENERAL_14",
+                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 11,
+                            "__endline__": 11
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 11,
+                        "__endline__": 11,
+                        "resource_type": "RUN",
+                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        12,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    12,
+                    12
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_4",
+                "bc_check_id": "BC_DKR_GENERAL_14",
+                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                            "__startline__": 14,
+                            "__endline__": 16
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                        "__startline__": 14,
+                        "__endline__": 16,
+                        "resource_type": "RUN",
+                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "RUN groupadd --system app && \\\n"
+                    ],
+                    [
+                        16,
+                        "    useradd --system --gid app --create-home app && \\\n"
+                    ],
+                    [
+                        17,
+                        "    chown -R app:app /app\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
                 "check_id": "CKV2_DOCKER_2",
                 "bc_check_id": "BC_DKR_GENERAL_12",
                 "check_name": "Ensure that certificate validation isn't disabled with curl",
@@ -4635,223 +4635,6 @@
                 "definition_context_file_path": null
             },
             {
-                "check_id": "CKV2_DOCKER_10",
-                "bc_check_id": "BC_DKR_GENERAL_20",
-                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                            "__startline__": 3,
-                            "__endline__": 8
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                        "__startline__": 3,
-                        "__endline__": 8,
-                        "resource_type": "RUN",
-                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        4,
-                        "RUN apt-get update && \\\n"
-                    ],
-                    [
-                        5,
-                        "    apt-get install -y --no-install-recommends \\\n"
-                    ],
-                    [
-                        6,
-                        "        build-essential iputils-ping \\\n"
-                    ],
-                    [
-                        7,
-                        "        libjpeg-dev zlib1g-dev \\\n"
-                    ],
-                    [
-                        8,
-                        "        libxml2-dev libxslt1-dev && \\\n"
-                    ],
-                    [
-                        9,
-                        "    rm -rf /var/lib/apt/lists/*\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    4,
-                    9
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_10",
-                "bc_check_id": "BC_DKR_GENERAL_20",
-                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                            "__startline__": 14,
-                            "__endline__": 16
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                        "__startline__": 14,
-                        "__endline__": 16,
-                        "resource_type": "RUN",
-                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        15,
-                        "RUN groupadd --system app && \\\n"
-                    ],
-                    [
-                        16,
-                        "    useradd --system --gid app --create-home app && \\\n"
-                    ],
-                    [
-                        17,
-                        "    chown -R app:app /app\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    15,
-                    17
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_10",
-                "bc_check_id": "BC_DKR_GENERAL_20",
-                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                            "value": "pip install --no-cache-dir -r requirements.txt",
-                            "__startline__": 11,
-                            "__endline__": 11
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                        "value": "pip install --no-cache-dir -r requirements.txt",
-                        "__startline__": 11,
-                        "__endline__": 11,
-                        "resource_type": "RUN",
-                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        12,
-                        "RUN pip install --no-cache-dir -r requirements.txt\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    12,
-                    12
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
                 "check_id": "CKV2_DOCKER_9",
                 "bc_check_id": "BC_DKR_GENERAL_19",
                 "check_name": "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option",
@@ -5064,223 +4847,6 @@
                 "vulnerability_details": null,
                 "connected_node": null,
                 "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_15",
-                "bc_check_id": "BC_DKR_GENERAL_25",
-                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                            "__startline__": 3,
-                            "__endline__": 8
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                        "__startline__": 3,
-                        "__endline__": 8,
-                        "resource_type": "RUN",
-                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        4,
-                        "RUN apt-get update && \\\n"
-                    ],
-                    [
-                        5,
-                        "    apt-get install -y --no-install-recommends \\\n"
-                    ],
-                    [
-                        6,
-                        "        build-essential iputils-ping \\\n"
-                    ],
-                    [
-                        7,
-                        "        libjpeg-dev zlib1g-dev \\\n"
-                    ],
-                    [
-                        8,
-                        "        libxml2-dev libxslt1-dev && \\\n"
-                    ],
-                    [
-                        9,
-                        "    rm -rf /var/lib/apt/lists/*\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    4,
-                    9
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_15",
-                "bc_check_id": "BC_DKR_GENERAL_25",
-                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                            "__startline__": 14,
-                            "__endline__": 16
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                        "__startline__": 14,
-                        "__endline__": 16,
-                        "resource_type": "RUN",
-                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        15,
-                        "RUN groupadd --system app && \\\n"
-                    ],
-                    [
-                        16,
-                        "    useradd --system --gid app --create-home app && \\\n"
-                    ],
-                    [
-                        17,
-                        "    chown -R app:app /app\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    15,
-                    17
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_15",
-                "bc_check_id": "BC_DKR_GENERAL_25",
-                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                            "value": "pip install --no-cache-dir -r requirements.txt",
-                            "__startline__": 11,
-                            "__endline__": 11
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                        "value": "pip install --no-cache-dir -r requirements.txt",
-                        "__startline__": 11,
-                        "__endline__": 11,
-                        "resource_type": "RUN",
-                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        12,
-                        "RUN pip install --no-cache-dir -r requirements.txt\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    12,
-                    12
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
@@ -5503,6 +5069,657 @@
                 "definition_context_file_path": null
             },
             {
+                "check_id": "CKV2_DOCKER_10",
+                "bc_check_id": "BC_DKR_GENERAL_20",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                            "__startline__": 3,
+                            "__endline__": 8
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                        "__startline__": 3,
+                        "__endline__": 8,
+                        "resource_type": "RUN",
+                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "RUN apt-get update && \\\n"
+                    ],
+                    [
+                        5,
+                        "    apt-get install -y --no-install-recommends \\\n"
+                    ],
+                    [
+                        6,
+                        "        build-essential iputils-ping \\\n"
+                    ],
+                    [
+                        7,
+                        "        libjpeg-dev zlib1g-dev \\\n"
+                    ],
+                    [
+                        8,
+                        "        libxml2-dev libxslt1-dev && \\\n"
+                    ],
+                    [
+                        9,
+                        "    rm -rf /var/lib/apt/lists/*\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    4,
+                    9
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_10",
+                "bc_check_id": "BC_DKR_GENERAL_20",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 11,
+                            "__endline__": 11
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 11,
+                        "__endline__": 11,
+                        "resource_type": "RUN",
+                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        12,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    12,
+                    12
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_10",
+                "bc_check_id": "BC_DKR_GENERAL_20",
+                "check_name": "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                            "__startline__": 14,
+                            "__endline__": 16
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                        "__startline__": 14,
+                        "__endline__": 16,
+                        "resource_type": "RUN",
+                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "RUN groupadd --system app && \\\n"
+                    ],
+                    [
+                        16,
+                        "    useradd --system --gid app --create-home app && \\\n"
+                    ],
+                    [
+                        17,
+                        "    chown -R app:app /app\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_15",
+                "bc_check_id": "BC_DKR_GENERAL_25",
+                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                            "__startline__": 3,
+                            "__endline__": 8
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                        "__startline__": 3,
+                        "__endline__": 8,
+                        "resource_type": "RUN",
+                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "RUN apt-get update && \\\n"
+                    ],
+                    [
+                        5,
+                        "    apt-get install -y --no-install-recommends \\\n"
+                    ],
+                    [
+                        6,
+                        "        build-essential iputils-ping \\\n"
+                    ],
+                    [
+                        7,
+                        "        libjpeg-dev zlib1g-dev \\\n"
+                    ],
+                    [
+                        8,
+                        "        libxml2-dev libxslt1-dev && \\\n"
+                    ],
+                    [
+                        9,
+                        "    rm -rf /var/lib/apt/lists/*\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    4,
+                    9
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_15",
+                "bc_check_id": "BC_DKR_GENERAL_25",
+                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                            "__startline__": 14,
+                            "__endline__": 16
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                        "__startline__": 14,
+                        "__endline__": 16,
+                        "resource_type": "RUN",
+                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "RUN groupadd --system app && \\\n"
+                    ],
+                    [
+                        16,
+                        "    useradd --system --gid app --create-home app && \\\n"
+                    ],
+                    [
+                        17,
+                        "    chown -R app:app /app\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_15",
+                "bc_check_id": "BC_DKR_GENERAL_25",
+                "check_name": "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 11,
+                            "__endline__": 11
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 11,
+                        "__endline__": 11,
+                        "resource_type": "RUN",
+                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        12,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    12,
+                    12
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_13",
+                "bc_check_id": "BC_DKR_GENERAL_23",
+                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                            "__startline__": 3,
+                            "__endline__": 8
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
+                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
+                        "__startline__": 3,
+                        "__endline__": 8,
+                        "resource_type": "RUN",
+                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "RUN apt-get update && \\\n"
+                    ],
+                    [
+                        5,
+                        "    apt-get install -y --no-install-recommends \\\n"
+                    ],
+                    [
+                        6,
+                        "        build-essential iputils-ping \\\n"
+                    ],
+                    [
+                        7,
+                        "        libjpeg-dev zlib1g-dev \\\n"
+                    ],
+                    [
+                        8,
+                        "        libxml2-dev libxslt1-dev && \\\n"
+                    ],
+                    [
+                        9,
+                        "    rm -rf /var/lib/apt/lists/*\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    4,
+                    9
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_13",
+                "bc_check_id": "BC_DKR_GENERAL_23",
+                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                            "value": "pip install --no-cache-dir -r requirements.txt",
+                            "__startline__": 11,
+                            "__endline__": 11
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
+                        "value": "pip install --no-cache-dir -r requirements.txt",
+                        "__startline__": 11,
+                        "__endline__": 11,
+                        "resource_type": "RUN",
+                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        12,
+                        "RUN pip install --no-cache-dir -r requirements.txt\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    12,
+                    12
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV2_DOCKER_13",
+                "bc_check_id": "BC_DKR_GENERAL_23",
+                "check_name": "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "block_name_": "RUN",
+                        "block_type_": "resource",
+                        "file_path_": "vulnerable-app/Dockerfile",
+                        "config_": {
+                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                            "__startline__": 14,
+                            "__endline__": 16
+                        },
+                        "label_": "resource: RUN",
+                        "id_": "RUN",
+                        "source_": "Dockerfile",
+                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
+                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
+                        "__startline__": 14,
+                        "__endline__": 16,
+                        "resource_type": "RUN",
+                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
+                    },
+                    "evaluated_keys": [
+                        "value"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "RUN groupadd --system app && \\\n"
+                    ],
+                    [
+                        16,
+                        "    useradd --system --gid app --create-home app && \\\n"
+                    ],
+                    [
+                        17,
+                        "    chown -R app:app /app\n"
+                    ]
+                ],
+                "file_path": "vulnerable-app/Dockerfile",
+                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
+                "repo_file_path": "/vulnerable-app/Dockerfile",
+                "file_line_range": [
+                    15,
+                    17
+                ],
+                "resource": "vulnerable-app/Dockerfile.RUN",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
                 "check_id": "CKV2_DOCKER_7",
                 "bc_check_id": "BC_DKR_GENERAL_17",
                 "check_name": "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option",
@@ -5715,223 +5932,6 @@
                 "vulnerability_details": null,
                 "connected_node": null,
                 "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_4",
-                "bc_check_id": "BC_DKR_GENERAL_14",
-                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                            "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                            "__startline__": 3,
-                            "__endline__": 8
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n        build-essential iputils-ping \\\n        libjpeg-dev zlib1g-dev \\\n        libxml2-dev libxslt1-dev && \\\n    rm -rf /var/lib/apt/lists/*\n",
-                        "value": "apt-get update &&     apt-get install -y --no-install-recommends         build-essential iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*",
-                        "__startline__": 3,
-                        "__endline__": 8,
-                        "resource_type": "RUN",
-                        "hash": "e519f2b389aa06d666e9446a457ad2fd37407c751dfbcb5a27ca384f2848348f"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        4,
-                        "RUN apt-get update && \\\n"
-                    ],
-                    [
-                        5,
-                        "    apt-get install -y --no-install-recommends \\\n"
-                    ],
-                    [
-                        6,
-                        "        build-essential iputils-ping \\\n"
-                    ],
-                    [
-                        7,
-                        "        libjpeg-dev zlib1g-dev \\\n"
-                    ],
-                    [
-                        8,
-                        "        libxml2-dev libxslt1-dev && \\\n"
-                    ],
-                    [
-                        9,
-                        "    rm -rf /var/lib/apt/lists/*\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    4,
-                    9
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_4",
-                "bc_check_id": "BC_DKR_GENERAL_14",
-                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                            "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                            "__startline__": 14,
-                            "__endline__": 16
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN groupadd --system app && \\\n    useradd --system --gid app --create-home app && \\\n    chown -R app:app /app\n",
-                        "value": "groupadd --system app &&     useradd --system --gid app --create-home app &&     chown -R app:app /app",
-                        "__startline__": 14,
-                        "__endline__": 16,
-                        "resource_type": "RUN",
-                        "hash": "7ea56e546add3a96fc225bd5340bf775d4467a6610f08de6b14e18d232ecd305"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        15,
-                        "RUN groupadd --system app && \\\n"
-                    ],
-                    [
-                        16,
-                        "    useradd --system --gid app --create-home app && \\\n"
-                    ],
-                    [
-                        17,
-                        "    chown -R app:app /app\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    15,
-                    17
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV2_DOCKER_4",
-                "bc_check_id": "BC_DKR_GENERAL_14",
-                "check_name": "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option",
-                "check_result": {
-                    "result": "PASSED",
-                    "entity": {
-                        "block_name_": "RUN",
-                        "block_type_": "resource",
-                        "file_path_": "vulnerable-app/Dockerfile",
-                        "config_": {
-                            "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                            "value": "pip install --no-cache-dir -r requirements.txt",
-                            "__startline__": 11,
-                            "__endline__": 11
-                        },
-                        "label_": "resource: RUN",
-                        "id_": "RUN",
-                        "source_": "Dockerfile",
-                        "content": "RUN pip install --no-cache-dir -r requirements.txt\n",
-                        "value": "pip install --no-cache-dir -r requirements.txt",
-                        "__startline__": 11,
-                        "__endline__": 11,
-                        "resource_type": "RUN",
-                        "hash": "2bb634cb2d9a28b91ec095985dfef3bbc2cc49d1dc35d362f67972b09dd63b2e"
-                    },
-                    "evaluated_keys": [
-                        "value"
-                    ]
-                },
-                "code_block": [
-                    [
-                        12,
-                        "RUN pip install --no-cache-dir -r requirements.txt\n"
-                    ]
-                ],
-                "file_path": "vulnerable-app/Dockerfile",
-                "file_abs_path": "/home/kali/appsec/lab07/vulnerable-app/Dockerfile",
-                "repo_file_path": "/vulnerable-app/Dockerfile",
-                "file_line_range": [
-                    12,
-                    12
-                ],
-                "resource": "vulnerable-app/Dockerfile.RUN",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
