@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "findings_count": 76,
+  "semgrep_findings": 0,
+  "checkov_failed": 0,
+  "sca_findings": 76,
+  "sca_unique_cves": 76,
+  "dependencies_count": 30,
+  "semgrep_errors": 0,
+  "checkov_parsing_errors": 0
+}

@@ -1,0 +1,87 @@
+{
+  "source_commit": "d8b5b573d863a857d22006987230a2aa716d797c",
+  "report": "lab07_report_final.md",
+  "numbered_sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "sca_original_pairs": 79,
+  "comparison_rows": 87,
+  "summary": {
+    "passed": true,
+    "findings_count": 76,
+    "semgrep_findings": 0,
+    "checkov_failed": 0,
+    "sca_findings": 76,
+    "sca_unique_cves": 76,
+    "dependencies_count": 30,
+    "semgrep_errors": 0,
+    "checkov_parsing_errors": 0
+  },
+  "gist_url": "https://gist.github.com/SkyFall-77/bf3600c2c9ae969fd5ef54e5f1157116",
+  "cleanup_verified": false,
+  "report_sha256": "a2ef737ed23e8cad84b280560f36e97dd96a57d5c97b9693b079d66f0322b098",
+  "inputs": [
+    {
+      "path": "sast/semgrep-report.json",
+      "sha256": "a836c73a1bfe8fac35719830d696d14dae6ee685038509b63ca624eedc6bb71b"
+    },
+    {
+      "path": "sast/checkov-report.json",
+      "sha256": "f88aef5dfbce0cc944d069b613fe77438de09fe7146761b5b5a4406506f168b8"
+    },
+    {
+      "path": "evidence/10-semgrep/semgrep-before.json",
+      "sha256": "bc6bc2bed8a8ff100c0cb41312fe8d28221aff7c2749ed83c421695d69460d6d"
+    },
+    {
+      "path": "evidence/09-checkov/checkov-report-before.json",
+      "sha256": "03494cd40b51f8ae0fac23a6327e98b784128eeed6b95c3907288f0293d69d8f"
+    },
+    {
+      "path": "evidence/11-fp/dependency-check-before.json",
+      "sha256": "8cf753631b2fa9ad6f29fc4b76eeb16cccc8e60cc93176f5668526423707d3e1"
+    },
+    {
+      "path": "sca/dependency-check-report/dependency-check-report.json",
+      "sha256": "f7f2074bf45e2d8791a6a14c42cb0cb9a42cfbdd54881e7627b31a6c7de429e2"
+    },
+    {
+      "path": "docs/lab07_sca_findings.json",
+      "sha256": "4f3e1f027107ce2752c17036a65a5274c674e3868364a40f2b028e5d43655dde"
+    },
+    {
+      "path": "docs/lab07_comparison.json",
+      "sha256": "7cffb7b12eeedb7cd7694f5bf41caa56049378e4427808cc185c2d69064443af"
+    },
+    {
+      "path": "docs/lab07_secret_detection.json",
+      "sha256": "a738415206fb5f5a9cef46e7cdb5b68e7dfd10bb882d906287180924b788cc2b"
+    },
+    {
+      "path": "evidence/20-precommit/verification.json",
+      "sha256": "8f3d4ca7a8d8bcf3d4c92df6af6bd8a215b6542cd3f4d38b8a7d1534368ac20d"
+    }
+  ]
+}
