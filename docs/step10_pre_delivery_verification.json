@@ -1,0 +1,18 @@
+{
+  "runner": "Flask test client; isolated temporary database; subprocess ping mocked",
+  "python": "3.11.18",
+  "dependencies": {
+    "Flask": "2.0.1",
+    "Werkzeug": "2.0.3",
+    "PyYAML": "5.3.1"
+  },
+  "checks": 31,
+  "passed": 31,
+  "failed": 0,
+  "app_sha256": "171b1361001b76002c43ef3b009c8dbb1a4ac68f1996ae88326790b65b1db319",
+  "pending_on_student_machine": [
+    "Semgrep scan with original 16 rules",
+    "Checkov rescan after Dockerfile update",
+    "Docker build, healthcheck, real loopback ICMP"
+  ]
+}

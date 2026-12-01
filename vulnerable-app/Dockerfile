@@ -3,7 +3,7 @@ WORKDIR /app
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        build-essential \
+        build-essential iputils-ping \
         libjpeg-dev zlib1g-dev \
         libxml2-dev libxslt1-dev && \
     rm -rf /var/lib/apt/lists/*
@@ -17,8 +17,10 @@ RUN groupadd --system app && \
     chown -R app:app /app
 
 EXPOSE 8080
-ENV FLASK_ENV=development
-ENV DEBUG=true
+ENV FLASK_ENV=production
+ENV DEBUG=false
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 USER app:app
 
