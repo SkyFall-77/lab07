@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "commit_exit_code": 1,
+  "head_before": "23bbf3d641bb91aae0e1f2a70c6ec59a39d67a3a",
+  "head_after": "23bbf3d641bb91aae0e1f2a70c6ec59a39d67a3a",
+  "head_unchanged": true,
+  "detector": "generic-api-key",
+  "test_file_reported": true,
+  "hook_failed": true,
+  "test_file_removed": true,
+  "generated_test_value_length": 64,
+  "generated_test_value_entropy": 3.8988
+}

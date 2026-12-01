@@ -81,25 +81,35 @@ def build(root):
     negative = read(root / "sast/semgrep-custom-report.json")
     if not control.get("results") or negative.get("results") or control.get("errors") or negative.get("errors"):
         raise ValueError("Не подтверждены контрольные прогоны собственного правила")
+    triage_path = root / "docs/lab07_secret_detection.json"
+    triage = read(triage_path) if triage_path.exists() else {}
     secret_path = root / "gitleaks-report.json"
     gitleaks_status = "Не запускался: заполнить после пункта 17"
     if secret_path.exists():
         secrets = read(secret_path)
         if not isinstance(secrets, list):
             raise ValueError("Ожидается массив результатов Gitleaks")
-        gitleaks_status = f"Получен отчёт; находок: {len(secrets)}"
+        gitleaks_status = f"Исходный отчёт: {len(secrets)} находок; разбор и результат исключения указаны в строках"
         for item in secrets:
+            fingerprints = set((root / ".gitleaksignore").read_text().splitlines()) if (root / ".gitleaksignore").exists() else set()
+            excluded = (item.get("Fingerprint") == triage.get("gitleaks_fingerprint")
+                        and item.get("Fingerprint") in fingerprints
+                        and triage.get("gitleaks_exclusion_verified") is True
+                        and read(root / "evidence/17-gitleaks/report-after-fp.json") == []
+                        and (root / "evidence/17-gitleaks/after-fp-exit-code.txt").read_text().strip() == "0")
             rows.append(dict(tool="Gitleaks", type="Secret Detection", finding=item.get("RuleID", ""),
                              component=item.get("File", "") + ":" + str(item.get("StartLine", "")),
-                             description=item.get("Description", ""), severity="Не задана",
-                             severity_source="Gitleaks JSON не содержит оценки Critical/High/Medium/Low",
-                             classification="Требует разбора", rationale="Проверить реальность секрета и историю. Значение секрета намеренно не включено в таблицу.",
-                             status="Pending", phase="История Git"))
+                             description=item.get("Description", ""), severity="Low" if excluded else "Не задана",
+                             severity_source="Учебная экспертная оценка; исходный Gitleaks Severity не содержит" if excluded else "Gitleaks JSON не содержит оценки Critical/High/Medium/Low",
+                             classification="FP (учебный пример)" if excluded else "Требует разбора",
+                             rationale=triage["gitleaks_rationale"] if excluded else "Проверить реальность секрета и историю. Значение секрета не включено в таблицу.",
+                             status="Excluded" if excluded else "Pending", phase="История Git"))
     summary = dict(historical_rows=len(rows), statuses=dict(Counter(row["status"] for row in rows)),
                    tools=dict(Counter(row["tool"] for row in rows)),
                    sca_requires_review=sum(row["type"] == "SCA" and row["classification"] == "Требует подтверждения" for row in rows),
                    custom_rule_positive=len(control["results"]), custom_rule_fixed=len(negative.get("results", [])),
-                   gitleaks=gitleaks_status)
+                   gitleaks=gitleaks_status, trufflehog_findings=triage.get("trufflehog_findings"),
+                   precommit_verified=triage.get("precommit_verified", False))
     columns = list(rows[0])
     output = root / "docs"
     output.mkdir(exist_ok=True)
@@ -109,9 +119,9 @@ def build(root):
         writer.writeheader(); writer.writerows(rows)
     md = "# 14. Сравнительная таблица находок\n\n"
     md += "Исторические срабатывания сопоставлены с текущими результатами. Fixed — исправлено; Excluded — адресно исключено с обоснованием; Accepted — сохранено на учебном стенде по пункту 13. Для спорных SCA-записей бинарное TP/FP не выдумывается: требуется подтверждение. TP по пакету не означает доказанную эксплуатацию в приложении.\n\n"
-    md += "Severity Low/Medium для Checkov — учебная экспертная оценка, а не значение сканера. UNKNOWN исходного поля не означает безопасное состояние.\n\n"
+    md += "Severity Low/Medium для Checkov и Low для учебного примера Gitleaks — экспертная учебная оценка, а не значение сканеров. UNKNOWN исходного поля не означает безопасное состояние.\n\n"
     md += "Собственное правило: исходный app.py — " + str(len(control["results"])) + " срабатывание; исправленный — " + str(len(negative.get("results", []))) + ". Положительный контроль не прибавляется к текущим уязвимостям.\n\n"
-    md += "Gitleaks: " + gitleaks_status + ". После пункта 17 таблица обновляется повторным запуском скрипта. Если Gitleaks найдёт секреты, строки Pending требуют самостоятельного триажа.\n\n"
+    md += "Gitleaks: " + gitleaks_status + ". Строки Pending требуют разбора. TruffleHog: " + str(triage.get("trufflehog_findings", "не проверен")) + " находок; проверка API отключена. Нулевой результат TruffleHog не добавляется как уязвимость.\n\n"
     md += "| Инструмент | Тип | Что нашёл | Severity | TP/FP | Обоснование | Статус |\n|---|---|---|---|---|---|---|\n"
     for row in rows:
         values = [row["tool"], row["type"], row["finding"] + " — " + row["component"] + ": " + row["description"], row["severity"], row["classification"], row["rationale"], row["status"]]

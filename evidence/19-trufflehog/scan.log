@@ -1,0 +1,2 @@
+{"level":"info-0","ts":"2026-12-01T23:00:17Z","logger":"trufflehog","msg":"running source","source_name":"trufflehog - git","source_type":"SOURCE_TYPE_GIT","source_id":1,"job_id":1,"source_manager_worker_id":"VIOql","with_units":true}
+{"level":"info-0","ts":"2026-12-01T23:00:17Z","logger":"trufflehog","msg":"finished scanning","chunks":1239,"bytes":7931618,"verified_secrets":0,"unverified_secrets":0,"scan_duration":"592ms","trufflehog_version":"3.100.1","verification_caching":{"Hits":0,"Misses":0,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":0}}

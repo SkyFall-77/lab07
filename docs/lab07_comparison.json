@@ -1,20 +1,23 @@
 {
   "summary": {
-    "historical_rows": 86,
+    "historical_rows": 87,
     "statuses": {
       "Fixed": 7,
       "Accepted": 76,
-      "Excluded": 3
+      "Excluded": 4
     },
     "tools": {
       "Semgrep": 5,
       "Checkov": 2,
-      "OWASP Dependency-Check": 79
+      "OWASP Dependency-Check": 79,
+      "Gitleaks": 1
     },
     "sca_requires_review": 11,
     "custom_rule_positive": 1,
     "custom_rule_fixed": 0,
-    "gitleaks": "Не запускался: заполнить после пункта 17"
+    "gitleaks": "Исходный отчёт: 1 находок; разбор и результат исключения указаны в строках",
+    "trufflehog_findings": 0,
+    "precommit_verified": true
   },
   "findings": [
     {
@@ -1134,6 +1137,19 @@
       "rationale": "FP-кандидат: дефект описывает PyJWKClient, который появился в PyJWT 2.0.0, тогда как обнаружена 1.7.1. Подтвердить состав установленного пакета перед исключением. Сохранено на изолированном учебном стенде по условию пункта 13; это не принятие риска для production.",
       "status": "Accepted",
       "phase": "Исходный запуск → после триажа"
+    },
+    {
+      "tool": "Gitleaks",
+      "type": "Secret Detection",
+      "finding": "generic-api-key",
+      "component": "README.md:388",
+      "description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "severity": "Low",
+      "severity_source": "Учебная экспертная оценка; исходный Gitleaks Severity не содержит",
+      "classification": "FP (учебный пример)",
+      "rationale": "README содержит вымышленное значение для проверки блокировки коммита, а не ключ сервиса. Сопоставление шаблону корректно; относительно действующих секретов это FP. В .gitleaksignore добавлен только fingerprint этого коммита, файла, правила и строки. Повторный скан завершился с кодом 0 и пустым отчётом; исходное срабатывание сохранено.",
+      "status": "Excluded",
+      "phase": "История Git"
     }
   ]
 }

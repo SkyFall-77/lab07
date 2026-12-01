@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T22:49:20.417977+00:00",
+  "timestamp": "2026-12-01T23:14:09.991544+00:00",
   "summary": {
     "findings_count": 76,
     "semgrep_findings": 0,
@@ -14,7 +14,7 @@
   "sources": {
     "semgrep": {
       "path": "sast/semgrep-report.json",
-      "sha256": "60883a8487ead1f0bede827f31f0f7b7a04422f17f76f3480725f852c98f38a7"
+      "sha256": "9982f9e9242b4ad9e3bbea71664a47df481f9f5f7a994a80676ece94c7ba3bf1"
     },
     "checkov": {
       "path": "sast/checkov-report.json",

@@ -1,0 +1,23 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 388,
+  "EndLine": 388,
+  "StartColumn": 10,
+  "EndColumn": 55,
+  "Match": "API_TOKEN = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "README.md",
+  "SymlinkFile": "",
+  "Commit": "698bcf5238aa853181cac50f26c4f1a25dec1ffa",
+  "Link": "https://github.com/SkyFall-77/lab07/blob/698bcf5238aa853181cac50f26c4f1a25dec1ffa/README.md?plain=1#L388",
+  "Entropy": 3.9056392,
+  "Author": "Nikita Akinshin",
+  "Email": "Naakinshin@gmail.com",
+  "Date": "2026-12-01T20:47:24Z",
+  "Message": "Add original lab07 materials",
+  "Tags": [],
+  "Fingerprint": "698bcf5238aa853181cac50f26c4f1a25dec1ffa:README.md:generic-api-key:388"
+ }
+]
