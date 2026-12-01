@@ -38,12 +38,14 @@ echo "    - ${ROOT_DIR}/vulnerable-app"
 echo "    - ${ROOT_DIR}/sca/lib"
 
 "${DC_CMD}" \
-  --scan "${ROOT_DIR}/vulnerable-app" "${ROOT_DIR}/sca/lib" \
+  --scan "${ROOT_DIR}/vulnerable-app" \
+  --scan "${ROOT_DIR}/sca/lib" \
   --format HTML \
   --format JSON \
   --project "${PROJECT_NAME}" \
   --out "${OUT_DIR}" \
   --data "${DATA_DIR}" \
+  --enableExperimental \
   --noupdate
 
 if command -v jq >/dev/null 2>&1 && [ -f "${OUT_DIR}/dependency-check-report.json" ]; then
