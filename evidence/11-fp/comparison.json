@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "components_before": 30,
+  "components_after": 30,
+  "findings_before": 79,
+  "findings_after": 76,
+  "unique_cves_before": 77,
+  "unique_cves_after": 76,
+  "same_component_inventory": true,
+  "other_findings_unchanged": true,
+  "removed": [
+    {
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.4.0",
+      "cve": "CVE-2018-1000873",
+      "count": 1
+    },
+    {
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.4.6",
+      "cve": "CVE-2018-1000873",
+      "count": 1
+    },
+    {
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.4.6",
+      "cve": "CVE-2018-1000873",
+      "count": 1
+    }
+  ],
+  "added": []
+}

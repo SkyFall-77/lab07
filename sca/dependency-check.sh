@@ -46,6 +46,7 @@ echo "    - ${ROOT_DIR}/sca/lib"
   --out "${OUT_DIR}" \
   --data "${DATA_DIR}" \
   --enableExperimental \
+  --suppression "${ROOT_DIR}/sca/lab07-fp-suppression.xml" \
   --noupdate
 
 if command -v jq >/dev/null 2>&1 && [ -f "${OUT_DIR}/dependency-check-report.json" ]; then
