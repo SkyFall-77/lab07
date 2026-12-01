@@ -37,12 +37,13 @@
         <plugin>
         <groupId>org.owasp</groupId>
         <artifactId>dependency-check-maven</artifactId>
-        <version>12.1.0</version>
+        <version>13.0.0</version>
         <configuration>
             <format>ALL</format>
             <outputDirectory>${project.basedir}/dependency-check-report</outputDirectory>
             <failBuildOnCVSS>0.0</failBuildOnCVSS>
             <autoUpdate>false</autoUpdate>
+            <dataDirectory>${user.home}/.dependency-check-data</dataDirectory>
         </configuration>
         <executions>
             <execution>
