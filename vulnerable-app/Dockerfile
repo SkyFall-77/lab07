@@ -11,8 +11,18 @@ RUN apt-get update && \
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . /app
-EXPOSE 8080
 
+RUN groupadd --system app && \
+    useradd --system --gid app --create-home app && \
+    chown -R app:app /app
+
+EXPOSE 8080
 ENV FLASK_ENV=development
 ENV DEBUG=true
+
+USER app:app
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3).close()"]
+
 CMD ["python", "app.py"]
